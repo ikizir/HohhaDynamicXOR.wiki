@@ -16,15 +16,13 @@ Method:
 
 *   Our first number to be XORed with the first plaintext byte completely depends on the random salt value
 *   Our starting point on the key body completely depends on the random salt value
-*   All subsequent ciphertext outputs depend on the starting values: Even attacker intercepts the ciphertext and plaintext,
-*       the data gathered will not be useful for subsequent encryptions. Because, they will use different salt data.
+*   All subsequent ciphertext outputs depend on the starting values: Even attacker intercepts the ciphertext and plaintext, the data gathered will not be useful for subsequent encryptions. Because, they will use different salt data.
 *   To hide our key body elements
 *     We XOR at least two body elements(jumps) with each other.
 *     We change 2 pseudo random bits of two random positions of this XOR result according to our salt data
 *     We change 1 pseudo random bit at a pseudo random position of this XOR result according to our jump position; 
 *     Our jump start point and steps are hidden
-*     We update our key body according the last XOR value, in order to add a pseudo randomness and to be sure it follows a different path, 
-*     we add 1 bit of pseudo randomness according to key body crc which is not used for anything else in the function
+*     We update our key body according the last XOR value, in order to add a pseudo randomness and to be sure it follows a different path, we add 1 bit of pseudo randomness according to key body crc which is not used for anything else in the function
 *     So, for every byte encrypted, one key body element(at an unknown position to attacker) is set to a different value
 *     We use the previous XOR value obtained to XOR with the next XOR value(chaining)
   
