@@ -1,5 +1,7 @@
 Welcome to the HohhaDynamicXOR wiki!
 
-* [[Algorithm]]
+Here are the pages related to the algorithm:
+
+* [[Algorithm description|Algorithm]]
 * [[Reliability]]
 * [[Usage]]
