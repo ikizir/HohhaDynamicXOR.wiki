@@ -1,5 +1,3 @@
-## Algorithm
-
 Hohha Dynamic XOR is a new symmetric encryption algorithm developed for Hohha Secure Instant Messaging Platform and opened to the public via dual licence MIT and GPL.
 
 The essential logic of the algorithm is using the key as a "jump table" which is dynamically updated with every "jump".
