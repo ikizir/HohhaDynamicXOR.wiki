@@ -44,7 +44,7 @@ It has negligible impact on the speed of the algorithm, but a direct impact on s
 
 To compute the size of the resulting key, you may use xorComputeKeyBufLen macro.
 
-### Example
+#### Key creation example
 
 Suppose that we want to create a key with 2 jumps and a body size of 128 bytes, which are fairly enough for most cases. The code will be:
 
