@@ -21,6 +21,11 @@ When the "analyze" begins: I don't want to give huge numbers, but the rest of an
 If you want me to give a number: The brute force attack complexity to break this algorithm is: 
   2^64 * 2^(KeyBodyLen*8) for key: 2^1112 for 256 bytes key body length. 
 
+Wikipedia says that the most powerful computer of the world today, can break 56 bit DES bit brute force in 399 seconds. 
+
+Again, without taking key body into consideration, in order to give a robust number to compare: Just to find out our "initial jump point and first XOR value" attacker must try 2^96 possibilites which needs : 
+(399*2^40)/(60*60*24*365) = 13,911,248.7152 YEARS! Just to start to a meaningful analyze! Not breaking! Only after trying that much combination, the attacker can make some assumptions about the results he will obtain from the analyze! And every byte to be analyzed will multiply this number by a factor by KeyBody^NumberOfJumps!
+
 As I told you, I am not an expert.
 I don't claim it is "impossible" to break.But those are the base numbers. I may be wrong. And this is a public place. Correct me if I am wrong please!
 I just tell, for example, for my specific needs in a chat application, where the keys are not used for a very long time, it seems enough. 
