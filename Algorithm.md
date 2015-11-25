@@ -57,7 +57,7 @@ uint64_t xorEncrypt(uint8_t *K, uint8_t *Salt, uint32_t KeyCheckSum, size_t InOu
   //        we add 1 bit of pseudo randomness according to key body crc which is not used for anything else in the function
   //        So, for every byte encrypted, one key body element(at an unknown position to attacker) is set to a different value
   //     We use the previous XOR value obtained to XOR with the next XOR value(chaining)
-  
+  //  The brute force attack complexity to break this algorithm is: 2^64 * 2^(KeyBodyLen*8) or 256^PlainTextLength whichever is cheaper
   register uint32_t Salt1,Salt2;
   register uint8_t tt;
   register size_t t;
@@ -72,12 +72,13 @@ uint64_t xorEncrypt(uint8_t *K, uint8_t *Salt, uint32_t KeyCheckSum, size_t InOu
   memcpy(Body,K+SP_BODY, BodyMask+1);
   
   // We compute our start values as much randomly as possible upon salt(or nonce or iv) value which is transmitted with every data to be encrypted or decrypted
-  XORVal = (((Salt[0] ^ Salt[1]) & (Salt[2] | Salt[3])) & ((Salt[4] ^ Salt[7]) ^ (Salt[5] ^ Salt[6]))) & 255;
+  XORVal = ((( (Salt[0] ^ Salt[1]) ^ (KC&0xff)) ^ ( (Salt[2] ^ Salt[3]) ^ ((KC&0xff00)>>8) )) ^ (( (Salt[4] ^ Salt[7]) ^ ((KC&0xff0000)>>16) ) ^ ( (Salt[5] ^ Salt[6]) ^ ((KC&0xff000000)>>24) ))) & 0xff;
+  
   Salt1 = (uint32_t)(Salt[0]) & ((uint32_t)(Salt[1]) << 8) & ((uint32_t)(Salt[2]) << 16) & ((uint32_t)(Salt[3]) << 24);
   Salt2 = (uint32_t)(Salt[4]) & ((uint32_t)(Salt[5]) << 8) & ((uint32_t)(Salt[6]) << 16) & ((uint32_t)(Salt[7]) << 24);
   
   // Our initial jump position in the key body depends on a random value
-  M = (BodyMask & Salt2);
+  M = (Salt2 ^ KC) & BodyMask;
   
   for (t=0; t<InOutDataLen; t++)
   { 
@@ -111,7 +112,6 @@ uint64_t xorEncrypt(uint8_t *K, uint8_t *Salt, uint32_t KeyCheckSum, size_t InOu
   }
   return Checksum;
 } 
-
 ```
 
 Briefly, to decypher a ciphertext, a cracker needs to find out the key, and, to find out the key, cracker needs to find out the plaintext and the random value which, isi different for every encryption. The key is also dynamically updated according to plaintext and the random value and the jump path is chosen accoding to plaintext+encrypted text during encryption process; Probably not impossible, in theory, but in practice very difficult!
