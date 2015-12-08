@@ -126,6 +126,7 @@ uint64_t xorDecryptHOP4(uint8_t *K, uint8_t *Salt, uint32_t KeyCheckSum, size_t 
 
 * InOutBuf is the input and also output buffer.
 
+All encryption and decryption functions return 32 bit CRC checksum of the plaintext. This is a very important feature since, we must verify the integrity of the ciphertext we decipher.
 
 ## Full usage example
 
@@ -136,15 +137,14 @@ void Test1(unsigned NumJumps, unsigned BodyLen)
 {
   unsigned long long int DLen, OriginalPlainTextCheckSum, CheckSumReturnedFromEncryptor, CheckSumReturnedFromDecryptor;
   unsigned RawKeyLen = xorComputeKeyBufLen(BodyLen);
-  uint8_t *KeyBuf = (uint8_t *)malloc(RawKeyLen);
+  uint8_t *KeyBuf = (uint8_t *)malloc(RawKeyLen); assert (KeyBuf);
   uint8_t Data[2048],Data2[2048];
   char *Base64EncodedKeyStr, *Base64CipherText;
   uint32_t KeyCheckSum;
-  uint64_t OriginalSaltData, SaltData;
+  uint8_t SaltData[SALT_SIZE];
   
   
-  GetRandomNumbers(SALT_SIZE, (uint8_t *)&OriginalSaltData); // Fill salt data with random numbers
-  SaltData = OriginalSaltData;
+  GetRandomNumbers(SALT_SIZE, SaltData);  
   
   printf("----------- TEST 1: BASIC FUNCTIONALITY(%u Jumps) --------------\n",NumJumps);
   int Err = xorGetKey(NumJumps, BodyLen, KeyBuf);
@@ -171,7 +171,6 @@ void Test1(unsigned NumJumps, unsigned BodyLen)
     exit(-1);
   } else printf("OriginalPlainTextCheckSum %llu = CheckSumReturnedFromEncryptor %llu :: SUCCESS!\n",OriginalPlainTextCheckSum,CheckSumReturnedFromEncryptor);
   // Now let's encrypt with the optimized encryptor
-  SaltData=OriginalSaltData;
   
   if (NumJumps == 2)
     CheckSumReturnedFromEncryptor = xorEncryptHOP2(KeyBuf, (uint8_t *)(&SaltData), KeyCheckSum, DLen, Data2); 
@@ -196,7 +195,6 @@ void Test1(unsigned NumJumps, unsigned BodyLen)
   Base64CipherText = Base64Encode((const char *)Data, DLen);
   printf("Base64CipherText: %s\n", Base64CipherText);
   printf("\n\nDecryption process:\n\n");
-  SaltData=OriginalSaltData;
   uint8_t *K = (uint8_t *)Base64Decode(Base64EncodedKeyStr);
   
   if (memcmp((char *)KeyBuf, (char *)K, RawKeyLen) != 0)
@@ -228,8 +226,8 @@ void Test1(unsigned NumJumps, unsigned BodyLen)
     printf("String: %s ... Test1 result: FAILED!!!!\n----------------------------------------\n", Data);
     exit(-1);
   }
-  //exit(-1);
 }
+
 ```
 
 ## Notes
@@ -238,4 +236,4 @@ In real life scenarios, it is crucial to transmit Salt data secretly.
 In order to realize this, you must create a random salt; use that random salt to encrypt the plaintext and you must encrypt the salt with the key, using key's original salt data.
 The receiver will first decrypt the salt data using key's original salt data in order to obtain actual salt data, then will decrypt the ciphertext using this actual salt data. I am going to publish source code examples here.
 
-I will put here the real life code samples from my own applications.
+I will append real life code samples from my own applications to this manual in future.
