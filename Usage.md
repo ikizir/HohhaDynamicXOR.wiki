@@ -135,7 +135,7 @@ uint8_t *DecryptCommPacket(
 
 * K is the key buffer we created earlier as shown in the example above.
 
-* KeyCheckSum is the 8 bit CRC we obtained via xorComputeKeyCheckSum macro as shown in the example.
+* KeyCheckSum is the 32 bit CRC we obtained via xorComputeKeyCheckSum macro as shown in the example.
 
 * TotalPacketLen is the number of bytes in InOutBuf.
 
