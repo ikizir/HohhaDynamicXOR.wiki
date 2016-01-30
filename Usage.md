@@ -73,6 +73,7 @@ When you want to encrypt a data, you must first create an 8 random bytes as Salt
 You must encrypt your data with Nonce; you must encrypt Nonce with key's original salt and transmit ciphertext and salt to receiver.
 It is extremely crucial to transmit Nonce secretly. Or, your encryption is nearly useless. This is the unique weakness of algorithm I've detected so far: If the attacker intercepts both the plaintext AND the actual salt(nonce) used for encryption, algorithm will be vulnerable.
 If the attacker intercepts just the plaintext, but not the nonce; it is not an issue. 
+That's why, we never use raw encryption or decryption functions directly. Instead, we use a special Packet format to deal with the details of salt creation and padding.
 
 ## Encryption
 
