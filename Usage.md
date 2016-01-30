@@ -82,8 +82,19 @@ That's why, we never use raw encryption or decryption functions directly. Instea
 Function signatures:
 
 ```C
-void CreateHohhaCommunicationPacket2(uint8_t *K, uint32_t KeyCheckSum, size_t InDataLen, uint8_t *InBuf, uint32_t DataAlignment, uint8_t *OutBuf);
-uint8_t *CreateHohhaCommunicationPacket(uint8_t *K, uint32_t KeyCheckSum, size_t InDataLen, uint8_t *InBuf, uint32_t DataAlignment);
+void CreateHohhaCommunicationPacket2(
+  uint8_t *K, 
+  uint32_t KeyCheckSum, 
+  size_t InDataLen, 
+  uint8_t *InBuf, 
+  uint32_t DataAlignment, 
+  uint8_t *OutBuf);
+uint8_t *CreateHohhaCommunicationPacket(
+  uint8_t *K, 
+  uint32_t KeyCheckSum, 
+  size_t InDataLen, 
+  uint8_t *InBuf, 
+  uint32_t DataAlignment);
 ```
 
 * K is the key buffer we created earlier as shown in the example above.
