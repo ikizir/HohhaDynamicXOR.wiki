@@ -110,16 +110,6 @@ InOutDataLen is the number of bytes to be encrypted.
 
 * OutBuf is the already allocated buffer for CreateHohhaCommunicationPacket2 function. CreateHohhaCommunicationPacket allocates and returns OutBuf itself.
 
-```C
-void GetRandomNumbers(uint32_t ByteCount, uint8_t *Buffer)
-```
-
-
-* InOutBuf is an input and also an output buffer.
-
-* Function returns a uint64_t checksum of the plaintext.
-
-
 ## Decryption
 
 Function signatures:
