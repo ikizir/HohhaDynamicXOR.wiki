@@ -18,10 +18,10 @@ Method:
 *   Our starting point on the key body completely depends on the random salt value
 *   All subsequent ciphertext outputs depend on the starting values: Even attacker intercepts the ciphertext and plaintext, the data gathered will not be useful for subsequent encryptions. Because, they will use different salt data.
 *   To hide our key body elements
-We XOR at least two body elements(jumps) with each other.
+We XOR at least five body elements with each other.
 * We use a third dynamic variable initially set to Key CRC and XORed with 4 hidden key body elements and dynamically update it according to plaintext checksum
 * We create two distinct uint32 variables from Salt data: Salt1 and Salt which are dynamically updated during jumps
-* We create two another uint32 variable  X and Y, by combining randomly chosen body elements according to salt
+* We create two another uint32 variable  X and Y, by combining 8 body bytes, randomly chosen  according to salt
 * We update key body elements according to combination of these variables
 * We update salt data according to key body elements
 * Our jump start point and steps are hidden
