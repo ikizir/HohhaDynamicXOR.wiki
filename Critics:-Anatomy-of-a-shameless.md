@@ -50,7 +50,7 @@ The overall brute force attack complexity for the raw encryption algorithm is : 
 
 Last but not least, we protect the plaintext with extra random padding bytes. But I don't want to mention here, about the practical difficulties to obtain both ciphertext and plaintext, since, information theory let them "suppose" having the plaintext in their "fictif" world.
 
-You may see many similar people around, repeating some "clichés" as Dunning-Krueger syndrome or Schneier's law. None of them could give any proof. V2 version of the algorithm is even stronger. Even Oscar finally accepted it and he wrote "he gave up!". He gave up because he knew he was lying. He did what he could do to create doubts. He knew he couldn't do more. The code is here. It's open to everyone. If someone has real proofs, he can simply write, without personally attacking people and without abusing science to manipulate people.  
+You may see many similar people around, repeating some "clichés" as Dunning-Krueger syndrome or Schneier's law. Nobody could give any proof. V2 version of the algorithm is even stronger. Even Oscar finally accepted it and he wrote "he gave up!". He gave up because he knew he was lying. He did what he could do to create doubts. He knew he couldn't do more. The code is here. It's open to everyone. If someone has real proofs, he can simply write, without personally attacking people and without abusing science to manipulate people.  
 
 As we told, our shameless, is quoting from Bruce Schneier. He admits that, it's an honor to be like him! And apparently, he's exactly like him! Because, apparently, Bruce Schneier, is making so ridiculous suppositions that some people created a site to enumerate some "facts" about him. https://www.schneierfacts.com/
 
