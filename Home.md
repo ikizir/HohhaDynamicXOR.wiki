@@ -6,3 +6,4 @@ Here are the pages related to the algorithm:
 * [[Algorithm description|Algorithm]]
 * [[Reliability]]
 * [[Usage]]
+* [[Critics: Anatomy of a shameless]]
